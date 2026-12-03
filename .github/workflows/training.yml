@@ -1,0 +1,26 @@
+# Beginner-friendly GitHub Actions workflow.
+# Try changing the triggers or adding a step in a training branch.
+name: GitHub Actions Training
+
+on:
+  workflow_dispatch: # Run manually from the Actions tab.
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# This demo needs no repository access and uses no secrets.
+permissions: {}
+
+jobs:
+  training:
+    name: First CI job
+    runs-on: ubuntu-latest
+    steps:
+      - name: Show what started this run
+        run: |
+          echo "Hello from GitHub Actions!"
+          echo "Event: $GITHUB_EVENT_NAME"
+          echo "Branch or ref: $GITHUB_REF"
+
+      # Add project-specific build and test steps here later.
